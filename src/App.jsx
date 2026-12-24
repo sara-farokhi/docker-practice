@@ -27,7 +27,7 @@ function App() {
           onClick={() => setCount((count) => count + 1)}
         >
           Count is {count}
-        </button>
+        <button>
       </section>
 
       <div className="ticks"></div>
