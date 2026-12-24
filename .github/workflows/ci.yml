@@ -5,13 +5,22 @@ on:
     branches:
       - main
 
+permissions:
+  contents: read
+  packages: write
+
 jobs:
   build:
     runs-on: ubuntu-latest
+    
 
     steps:
       - name: Get the code
         uses: actions/checkout@v4
+
+      - name: Login to GHCR
+        run: echo "${{ secrets.GITHUB_TOKEN }}" | docker login ghcr.io -u "${{ github.actor }}" --password-stdin
+
 
       - name: Install Node.js
         uses: actions/setup-node@v4
@@ -24,6 +33,10 @@ jobs:
       - name: Build React project
         run: npm run build
 
-  
+
       - name: Build Docker image
-        run: docker build -t my-react-app .
+        run: docker build -t ghcr.io/sara-farokhi/docker-practice:latest .
+
+      - name: Push Docker image to GHCR
+        run: docker push ghcr.io/sara-farokhi/docker-practice:latest
+        
