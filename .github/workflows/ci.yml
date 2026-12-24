@@ -23,3 +23,7 @@ jobs:
 
       - name: Build React project
         run: npm run build
+
+  
+      - name: Build Docker image
+        run: docker build -t my-react-app .
